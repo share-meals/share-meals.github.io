@@ -133,6 +133,8 @@ const base = `http://127.0.0.1:${port}`;
 
 const browser = await chromium.launch();
 const context = await browser.newContext();
+// Rendering a sheet is not a visit, so the analytics beacon stays out.
+await context.route(/cloudflareinsights\.com/, (route) => route.abort());
 
 console.log('\nRendering printable sheets\n');
 
