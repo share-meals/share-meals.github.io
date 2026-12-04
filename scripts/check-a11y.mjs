@@ -129,6 +129,10 @@ for (const route of pages) {
   // An explicit context is required — @axe-core/playwright rejects pages
   // created straight off the browser's default context.
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  // The analytics beacon would count every test load as a page view, and
+  // makes the gate depend on a third party. It draws nothing, so axe misses
+  // nothing without it.
+  await context.route(/cloudflareinsights\.com/, (route) => route.abort());
   const page = await context.newPage();
   await page.goto(base + route, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);

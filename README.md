@@ -163,3 +163,18 @@ absolute URL the site emits is built from it.
 **Old URLs.** A handful of the old site's pages redirect to their new
 equivalents (`redirects` in `astro.config.mjs`). Everything else from the old
 site 404s on purpose, onto `src/pages/404.astro`.
+
+## Visit counts
+
+Every page loads Cloudflare Web Analytics, from the end of
+`src/layouts/BaseLayout.astro`. It sets no cookies and stores nothing on the
+visitor's device. Its dashboard, in the `nucleus@sharemeals.org` Cloudflare
+account, keeps six months of history. The daily counts are copied into the
+private repo
+[share-meals/website-analytics](https://github.com/share-meals/website-analytics),
+which keeps them for good.
+
+That export checks every day that this homepage still loads the beacon with
+the site's token, and fails if it doesn't. A new token means updating
+`CLOUDFLARE_SITE_TOKEN` in that repo too. `yarn check:a11y` and
+`yarn build:pdf` block the beacon, so their page loads are never counted.

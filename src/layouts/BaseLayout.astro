@@ -78,5 +78,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     </main>
 
     <Footer />
+
+    {/* Cloudflare Web Analytics: page views and visits, with no cookies and
+        nothing stored on the visitor's device. It is the one third-party
+        request a page makes on its own. The token is public by design, since
+        every page carries it. share-meals/website-analytics copies the counts
+        out daily and fails if this homepage stops loading the script with
+        this token, so change both together. */}
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "ee854fac8fa64e0e86a123e11f8c1519"}'
+    ></script>
   </body>
 </html>
