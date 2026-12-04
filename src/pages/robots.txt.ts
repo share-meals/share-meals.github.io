@@ -5,8 +5,7 @@ import type { APIRoute } from 'astro';
  *
  * The reason is the `Sitemap:` line: the robots.txt spec requires it to be an
  * absolute URL, so a hand-written file would hardcode the domain. Building it
- * from `site` keeps the cutover to sharemeals.org a one-line change in
- * astro.config.mjs, exactly as the comment there promises.
+ * from `site` keeps the domain in one place, astro.config.mjs.
  *
  * The policy itself is deliberately permissive — everything published here is
  * meant to be found. robots.txt is a crawling directive, not an access control

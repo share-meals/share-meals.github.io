@@ -6,14 +6,15 @@ import sitemap from '@astrojs/sitemap';
 // Organization site: served at the ROOT of the domain, so there is no base
 // path and internal links are plain absolute paths like "/press".
 //
-// sharemeals.org is the canonical domain. GitHub Pages builds and serves from
-// share-meals.github.io, but every absolute URL the site emits — canonicals,
-// og:url, the sitemap entries, the Sitemap line in /robots.txt — names the
-// apex, so the two hosts never compete as duplicates of each other.
+// sharemeals.org is the canonical domain, and GitHub Pages serves the site
+// there; share-meals.github.io redirects to it. Every absolute URL the site
+// emits — canonicals, og:url, the sitemap entries, the Sitemap line in
+// /robots.txt — is built from this, so it must name the host that actually
+// serves the site.
 //
-// NOTE: this setting does not move the domain. Serving the apex needs DNS
-// pointed at GitHub Pages and a CNAME file in public/; until both are done,
-// sharemeals.org resolves elsewhere and these URLs run ahead of reality.
+// NOTE: this setting does not move the domain. That is the custom domain in
+// the repository's Settings → Pages, with DNS pointed at GitHub Pages. There
+// is no CNAME file in public/: a site deployed by a workflow ignores one.
 const site = 'https://sharemeals.org';
 
 // https://astro.build/config
