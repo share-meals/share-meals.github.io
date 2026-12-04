@@ -147,13 +147,18 @@ causes trouble with Vite and some Astro integrations.
 
 ## Domain
 
-This is an *organization site*, served at the root of `share-meals.github.io`.
-Because there is no base path, internal links are plain absolute paths
-(`href="/app"`) and need no helper.
+This is an *organization site*, served at the root of its domain. Because
+there is no base path, internal links are plain absolute paths (`href="/app"`)
+and need no helper.
 
-The apex `sharemeals.org` still points at the old Netlify site. `site` in
-`astro.config.mjs` already names it, so at cutover: add a `CNAME` file to
-`public/` and point DNS at GitHub Pages.
+The site is live at `sharemeals.org`, served by GitHub Pages.
+`share-meals.github.io` and `www.sharemeals.org` both redirect to the apex,
+and HTTPS is enforced.
+
+The domain is set in the repository's Settings → Pages, not by a `CNAME`
+file. A site deployed by a workflow ignores that file, so `public/` has none
+on purpose. `site` in `astro.config.mjs` names the apex too, and every
+absolute URL the site emits is built from it.
 
 **Old URLs.** A handful of the old site's pages redirect to their new
 equivalents (`redirects` in `astro.config.mjs`). Everything else from the old
